@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏公司招聘信息 | 黑色极简风格</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark': '#000000',
+                        'dark-gray': '#121212',
+                        'medium-gray': '#1E1E1E',
+                        'light-gray': '#999999',
+                        'accent': '#3B82F6'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s forwards',
+                        'slide-up': 'slideUp 0.8s forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .typing-cursor {
+                display: inline-block;
+                width: 2px;
+                height: 1.2em;
+                background-color: #fff;
+                margin-left: 4px;
+                animation: blink 1s infinite;
+            }
+            @keyframes blink {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0; }
+            }
+            .char-reveal span {
+                opacity: 0;
+                filter: blur(4px);
+                transition: all 0.3s;
+            }
+            .char-reveal.active span {
+                opacity: 1;
+                filter: blur(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark text-white font-sans min-h-screen">
+    <!-- 鼠标跟随容器 -->
+    <div id="mouse-follow-container" class="fixed inset-0 pointer-events-none z-10"></div>
+
+    <!-- 视差背景层 -->
+    <div id="parallax-bg" class="fixed inset-0 flex items-center justify-center z-0">
+        <div class="text-center opacity-20">
+            <h1 class="text-[12vw] font-light mb-4">RECRUIT</h1>
+            <p class="text-[3vw] text-light-gray">GAME DEVELOPMENT TEAM</p>
+        </div>
+    </div>
+
+    <!-- 顶部联系信息 -->
+    <header class="bg-dark-gray bg-opacity-80 backdrop-blur-sm fixed top-0 left-0 right-0 z-40 border-b border-gray-800">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-2 md:mb-0">
+                    <i class="fa fa-envelope mr-2 text-accent"></i>
+                    <span>3095998093@qq.com</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fa fa-weixin mr-2 text-accent"></i>
+                    <span>13550095580</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 导航栏 -->
+    <nav class="bg-dark-gray bg-opacity-80 backdrop-blur-sm sticky top-12 z-40 border-b border-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-light text-white">
+                    <i class="fa fa-gamepad mr-2 text-accent"></i>
+                    <span>游戏公司<span class="text-accent">招聘</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#hero" class="text-white hover:text-accent transition-all-300 font-light">首页</a>
+                    <a href="#tech" class="text-white hover:text-accent transition-all-300 font-light">技术岗位</a>
+                    <a href="#art" class="text-white hover:text-accent transition-all-300 font-light">美术岗位</a>
+                    <a href="#operation" class="text-white hover:text-accent transition-all-300 font-light">运营岗位</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-white hover:text-accent focus:outline-none">
+                        <i class="fa fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- 移动端菜单 -->
+            <div id="mobile-menu" class="md:hidden hidden pb-4">
+                <a href="#hero" class="block py-2 text-white hover:text-accent">首页</a>
+                <a href="#tech" class="block py-2 text-white hover:text-accent">技术岗位</a>
+                <a href="#art" class="block py-2 text-white hover:text-accent">美术岗位</a>
+                <a href="#operation" class="block py-2 text-white hover:text-accent">运营岗位</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 z-10">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl md:text-7xl font-light mb-6 opacity-0" data-scroll-reveal>
+                加入我们，<span class="text-accent">创造</span>未来
+            </h1>
+            <p class="text-xl md:text-2xl text-light-gray mb-12 max-w-3xl mx-auto opacity-0" data-scroll-reveal data-delay="200">
+                我们正在寻找<span id="typing-text" class="text-white"></span><span class="typing-cursor"></span>
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4 opacity-0" data-scroll-reveal data-delay="400">
+                <a href="#tech" class="bg-accent hover:bg-blue-600 text-white font-light py-3 px-8 rounded-sm transition-all-300">
+                    技术岗位
+                </a>
+                <a href="#art" class="border border-white hover:border-accent hover:text-accent text-white font-light py-3 px-8 rounded-sm transition-all-300">
+                    美术岗位
+                </a>
+                <a href="#operation" class="border border-white hover:border-accent hover:text-accent text-white font-light py-3 px-8 rounded-sm transition-all-300">
+                    运营岗位
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 搜索和筛选 -->
+    <section class="relative py-16 z-10">
+        <div class="container mx-auto px-4">
+            <div class="bg-medium-gray rounded-sm p-8 mb-12 border border-gray-800">
+                <h2 class="text-2xl font-light mb-6 opacity-0" data-scroll-reveal>职位搜索</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="opacity-0" data-scroll-reveal data-delay="200">
+                        <label for="search-keyword" class="block text-sm font-light text-light-gray mb-2">关键词</label>
+                        <input type="text" id="search-keyword" class="w-full px-4 py-3 bg-dark border border-gray-800 rounded-sm focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent text-white" placeholder="职位名称、技能要求...">
+                    </div>
+                    <div class="opacity-0" data-scroll-reveal data-delay="300">
+                        <label for="search-location" class="block text-sm font-light text-light-gray mb-2">工作地点</label>
+                        <select id="search-location" class="w-full px-4 py-3 bg-dark border border-gray-800 rounded-sm focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent text-white">
+                            <option value="">全部</option>
+                            <option value="成都">成都</option>
+                            <option value="广州">广州</option>
+                            <option value="深圳">深圳</option>
+                            <option value="厦门">厦门</option>
+                            <option value="北京">北京</option>
+                        </select>
+                    </div>
+                    <div class="opacity-0" data-scroll-reveal data-delay="400">
+                        <label for="search-department" class="block text-sm font-light text-light-gray mb-2">部门</label>
+                        <select id="search-department" class="w-full px-4 py-3 bg-dark border border-gray-800 rounded-sm focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent text-white">
+                            <option value="">全部</option>
+                            <option value="tech">技术</option>
+                            <option value="art">美术</option>
+                            <option value="operation">运营</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-8 flex justify-end opacity-0" data-scroll-reveal data-delay="500">
+                    <button id="search-button" class="bg-accent hover:bg-blue-600 text-white font-light py-3 px-8 rounded-sm transition-all-300 flex items-center">
+                        <i class="fa fa-search mr-2"></i>搜索职位
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技术岗位 -->
+    <section id="tech" class="relative py-16 z-10">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-3xl font-light opacity-0" data-scroll-reveal>技术岗位</h2>
+                <div class="bg-accent bg-opacity-10 text-accent px-4 py-1 rounded-sm text-sm font-light opacity-0" data-scroll-reveal data-delay="200">
+                    <i class="fa fa-code mr-1"></i>TECHNOLOGY
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- U3D主程序 -->
+                <div class="job-card bg-medium-gray rounded-sm overflow-hidden border border-gray-800 hover:border-accent transition-all-300 opacity-0" data-scroll-reveal data-delay="300" data-department="tech" data-location="成都" data-title="U3D主程序" data-salary="25K-30K">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="text-xl font-light">U3D主程序</h3>
+                            <span class="bg-accent bg-opacity-10 text-accent px-3 py-1 rounded-sm text-sm font-light">25K-30K</span>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex items-center text-light-gray mb-3">
+                                <i class="fa fa-map-marker mr-2 text-accent"></i>
+                                <span>成都</span>
+                            </div>
+                            <div class="flex items-center text-light-gray">
+                                <i class="fa fa-briefcase mr-2 text-accent"></i>
+                                <span>5年以上</span>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="font-light text-white mb-3">职位要求：</h4>
+                            <ul class="text-light-gray text-sm space-y-2">
+                                <li>• 本科以上学历，5年以上游戏开发工作经验</li>
+                                <li>• 精通Unity3D游戏开发,熟悉Unity3D引擎底层架构设计</li>
+                                <li>• 扎实的算法和数学基础</li>
+                                <li>• 出色的学习和技术研究应用能力</li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <button class="view-details bg-dark hover:bg-gray-900 text-white font-light py-2 px-4 rounded-sm transition-all-300">
+                                查看详情
+                            </button>
+                            <button class="apply-job bg-accent hover:bg-blue-600 text-white font-light py-2 px-4 rounded-sm transition-all-300">
+                                立即申请
+                            </button>
+                        </div>
+                    </div>
+                    <div class="job-details hidden bg-dark p-6 border-t border-gray-800">
+                        <h4 class="font-light text-white mb-4">详细要求：</h4>
+                        <ul class="text-light-gray text-sm space-y-3">
+                            <li>1. 本科以上学历，5年以上游戏开发工作经验，3年以上主程经验，至少主导过一款以上完整上线并运营的商业手游项目（请于简历中注明项目名称和您的具体贡献）；</li>
+                            <li>2. 精通Unity3D游戏开发,熟悉Unity3D引擎底层架构设计；</li>
+                            <li>3. 扎实的算法和数学基础, 系统全面的软件研发领域知识(计算机系统, OS、数据结构等)；</li>
+                            <li>4. 出色的学习和技术研究应用能力，善于提升团队整体技术能力；</li>
+                            <li>5. 责任感强，工作认真负责，善于推动项目前进；</li>
+                        </ul>
+                        <h4 class="font-light text-white mt-6 mb-4">优先考虑：</h4>
+                        <ul class="text-light-gray text-sm space-y-3">
+                            <li>• 有成功海外上线项目（尤其中重度游戏或休闲竞技类）经验者优先。</li>
+                            <li>• 对某一技术领域有极其深厚的积累，如：客户端方向： 3D图形学与Shader编程、高性能战斗系统架构、重度UI框架设计、跨平台适配与优化。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- U3D中高级开发 -->
+                <div class="job-card bg-medium-gray rounded-sm overflow-hidden border border-gray-800 hover:border-accent transition-all-300 opacity-0" data-scroll-reveal data-delay="400" data-department="tech" data-location="成都" data-title="U3D中高级开发" data-salary="15K-25K">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="text-xl font-light">U3D中高级开发</h3>
+                            <span class="bg-accent bg-opacity-10 text-accent px-3 py-1 rounded-sm text-sm font-light">15K-25K</span>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex items-center text-light-gray mb-3">
+                                <i class="fa fa-map-marker mr-2 text-accent"></i>
+                                <span>成都</span>
+                            </div>
+                            <div class="flex items-center text-light-gray">
+                                <i class="fa fa-briefcase mr-2 text-accent"></i>
+                                <span>4年以上</span>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="font-light text-white mb-3">职位要求：</h4>
+                            <ul class="text-light-gray text-sm space-y-2">
+                                <li>• 4年以上Unity开发经验</li>
+                                <li>• 熟悉C#及脚本开发</li>
+                                <li>• 熟悉NGUI</li>
+                                <li>• 有成功海外上线项目经验者优先</li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <button class="view-details bg-dark hover:bg-gray-900 text-white font-light py-2 px-4 rounded-sm transition-all-300">
+                                查看详情
+                            </button>
+                            <button class="apply-job bg-accent hover:bg-blue-600 text-white font-light py-2 px-4 rounded-sm transition-all-300">
+                                立即申请
+                            </button>
+                        </div>
+                    </div>
+                    <div class="job-details hidden bg-dark p-6 border-t border-gray-800">
+                        <h4 class="font-light text-white mb-4">详细要求：</h4>
+                        <ul class="text-light-gray text-sm space-y-3">
+                            <li>1. 4年以上Unity开发经验，熟悉C#及脚本开发‌，熟悉NGUI；</li>
+                            <li>2. 有成功海外上线项目（尤其中重度游戏或休闲竞技类）经验者优先；</li>
+                            <li>3. 熟悉游戏开发流程，能够独立完成模块开发；</li>
+                            <li>4. 良好的沟通能力和团队协作精神；</li>
+                            <li>5. 热爱游戏行业，有强烈的学习意愿。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 美术岗位 -->
+    <section id="art" class="relative py-16 z-10 bg-dark-gray bg-opacity-30">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-3xl font-light opacity-0" data-scroll-reveal>美术岗位</h2>
+                <div class="bg-accent bg-opacity-10 text-accent px-4 py-1 rounded-sm text-sm font-light opacity-0" data-scroll-reveal data-delay="200">
+                    <i class="fa fa-paint-brush mr-1"></i>ART
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 高级角色原画 -->
+                <div class="job-card bg-medium-gray rounded-sm overflow-hidden border border-gray-800 hover:border-accent transition-all-300 opacity-0" data-scroll-reveal data-delay="300" data-department="art" data-location="广州/厦门/深圳" data-title="高级角色原画" data-salary="15K-30K">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="text-xl font-light">高级角色原画</h3>
+                            <span class="bg-accent bg-opacity-10 text-accent px-3 py-1 rounded-sm text-sm font-light">15K-30K</span>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex items-center text-light-gray mb-3">
+                                <i class="fa fa-map-marker mr-2 text-accent"></i>
+                                <span>广州/厦门/深圳</span>
+                            </div>
+                            <div class="flex items-center text-light-gray">
+                                <i class="fa fa-briefcase mr-2 text-accent"></i>
+                                <span>3年以上</span>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="font-light text-white mb-3">职位要求：</h4>
+                            <ul class="text-light-gray text-sm space-y-2">
+                                <li>• 风格要求：国风修仙，国风卡通</li>
+                                <li>• 会AI优先</li>
+                                <li>• 3年以上相关工作经验</li>
+                                <li>• BASE地可选</li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <button class="view-details bg-dark hover:bg-gray-900 text-white font-light py-2 px-4 rounded-sm transition-all-300">
+                                查看详情
+                            </button>
+                            <button class="apply-job bg-accent hover:bg-blue-600 text-white font-light py-2 px-4 rounded-sm transition-all-300">
+                                立即申请
+                            </button>
+                        </div>
+                    </div>
+                    <div class="job-details hidden bg-dark p-6 border-t border-gray-800">
+                        <h4 class="font-light text-white mb-4">详细要求：</h4>
+                        <ul class="text-light-gray text-sm space-y-3">
+                            <li>1. 3年以上游戏行业角色原画工作经验；</li>
+                            <li>2. 擅长国风修仙、国风卡通风格角色设计；</li>
+                            <li>3. 具备扎实的美术功底和设计能力；</li>
+                            <li>4. 能够准确理解策划需求，独立完成角色设计；</li>
+                            <li>5. 会使用AI辅助创作优先考虑；</li>
+                            <li>6. 工作地点可选择广州、厦门或深圳。</li>
+                        </ul>
+                        <h4 class="font-light text-white mt-6 mb-4">薪资待遇：</h4>
+                        <p class="text-light-gray text-sm">15K-30K，6险一金，13薪+年终</p>
+                    </div>
+                </div>
+
+                <!-- 高级场景原画 -->
+                <div class="job-card bg-medium-gray rounded-sm overflow-hidden border border-gray-800 hover:border-accent transition-all-300 opacity-0" data-scroll-reveal data-delay="400" data-department="art" data-location="深圳/厦门" data-title="高级场景原画" data-salary="15K-30K">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="text-xl font-light">高级场景原画</h3>
+                            <span class="bg-accent bg-opacity-10 text-accent px-3 py-1 rounded-sm text-sm font-light">15K-30K</span>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex items-center text-light-gray mb-3">
+                                <i class="fa fa-map-marker mr-2 text-accent"></i>
+                                <span>深圳/厦门</span>
+                            </div>
+                            <div class="flex items-center text-light-gray">
+                                <i class="fa fa-briefcase mr-2 text-accent"></i>
+                                <span>3年以上</span>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="font-light text-white mb-3">职位要求：</h4>
+                            <ul class="text-light-gray text-sm space-y-2">
+                                <li>• 风格要求：国风写实＞欧美写实＞国Q＞欧卡</li>
+                                <li>• 3年以上相关工作经验</li>
+                                <li>• 具备扎实的美术功底</li>
+                                <li>• 能够独立完成场景设计</li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <button class="view-details bg-dark hover:bg-gray-900 text-white font-light py-2 px-4 rounded-sm transition-all-300">
+                                查看详情
+                            </button>
+                            <button class="apply-job bg-accent hover:bg-blue-600 text-white font-light py-2 px-4 rounded-sm transition-all-300">
+                                立即申请
+                            </button>
+                        </div>
+                    </div>
+                    <div class="job-details hidden bg-dark p-6 border-t border-gray-800">
+                        <h4 class="font-light text-white mb-4">详细要求：</h4>
+                        <ul class="text-light-gray text-sm space-y-3">
+                            <li>1. 3年以上游戏行业场景原画工作经验；</li>
+                            <li>2. 风格优先级：国风写实＞欧美写实＞国Q＞欧卡；</li>
+                            <li>3. 具备扎实的美术功底和场景设计能力；</li>
+                            <li>4. 能够准确理解策划需求，独立完成场景设计；</li>
+                            <li>5. 有良好的团队协作能力和沟通能力；</li>
+                            <li>6. 工作地点可选择深圳或厦门。</li>
+                        </ul>
+                        <h4 class="font-light text-white mt-6 mb-4">薪资待遇：</h4>
+                        <p class="text-light-gray text-sm">15K-30K，6险一金，13薪+年终</p>
+                    </div>
+                </div>
+
+                <!-- 主美 -->
+                <div class="job-card bg-medium-gray rounded-sm overflow-hidden border border-gray-800 hover:border-accent transition-all-300 opacity-0" data-scroll-reveal data-delay="500" data-department="art" data-location="厦门/广州" data-title="主美" data-salary="30K-40K">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="text-xl font-light">主美</h3>
+                            <span class="bg-accent bg-opacity-10 text-accent px-3 py-1 rounded-sm text-sm font-light">30K-40K</span>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex items-center text-light-gray mb-3">
+                                <i class="fa fa-map-marker mr-2 text-accent"></i>
+                                <span>厦门/广州</span>
+                            </div>
+                            <div class="flex items-center text-light-gray">
+                                <i class="fa fa-briefcase mr-2 text-accent"></i>
+                                <span>5年以上</span>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="font-light text-white mb-3">职位要求：</h4>
+                            <ul class="text-light-gray text-sm space-y-2">
+                                <li>• 风格要求：修仙卡通，原画出身/欧美Q版，休闲</li>
+                                <li>• 5年以上相关工作经验</li>
+                                <li>• 有团队管理经验</li>
+                                <li>• 能够把控整体美术风格</li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <button class="view-details bg-dark hover:bg-gray-900 text-white font-light py-2 px-4 rounded-sm transition-all-300">
+                                查看详情
+                            </button>
+                            <button class="apply-job bg-accent hover:bg-blue-600 text-white font-light py-2 px-4 rounded-sm transition-all-300">
+                                立即申请
+                            </button>
+                        </div>
+                    </div>
+                    <div class="job-details hidden bg-dark p-6 border-t border-gray-800">
+                        <h4 class="font-light text-white mb-4">详细要求：</h4>
+                        <ul class="text-light-gray text-sm space-y-3">
+                            <li>1. 5年以上游戏行业美术工作经验，有主美或美术组长经验；</li>
+                            <li>2. 风格要求：修仙卡通（原画出身）或欧美Q版（休闲游戏）；</li>
+                            <li>3. 具备扎实的美术功底和设计能力；</li>
+                            <li>4. 能够把控整体美术风格，制定美术规范；</li>
+                            <li>5. 有良好的团队管理能力和沟通能力；</li>
+                            <li>6. 工作地点可选择厦门或广州。</li>
+                        </ul>
+                        <h4 class="font-light text-white mt-6 mb-4">薪资待遇：</h4>
+                        <p class="text-light-gray text-sm">30K-40K，6险一金，13薪+年终</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 运营岗位 -->
+    <section id="operation" class="relative py-16 z-10">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-3xl font-light opacity-0" data-scroll-reveal>运营岗位</h2>
+                <div class="bg-accent bg-opacity-10 text-accent px-4 py-1 rounded-sm text-sm font-light opacity-0" data-scroll-reveal data-delay="200">
+                    <i class="fa fa-line-chart mr-1"></i>OPERATION
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 海外广告投放 -->
+                <div class="job-card bg-medium-gray rounded-sm overflow-hidden border border-gray-800 hover:border-accent transition-all-300 opacity-0" data-scroll-reveal data-delay="300" data-department="operation" data-location="成都" data-title="海外广告投放" data-salary="20K-25K">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="text-xl font-light">海外广告投放</h3>
+                            <span class="bg-accent bg-opacity-10 text-accent px-3 py-1 rounded-sm text-sm font-light">20K-25K</span>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex items-center text-light-gray mb-3">
+                                <i class="fa fa-map-marker mr-2 text-accent"></i>
+                                <span>成都</span>
+                            </div>
+                            <div class="flex items-center text-light-gray">
+                                <i class="fa fa-graduation-cap mr-2 text-accent"></i>
+                                <span>本科以上</span>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="font-light text-white mb-3">职位要求：</h4>
+                            <ul class="text-light-gray text-sm space-y-2">
+                                <li>• 本科以上学历</li>
+                                <li>• 英语可用于工作语言</li>
+                                <li>• 薪资25K+</li>
+                                <li>• 日投放量百万美金级</li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <button class="view-details bg-dark hover:bg-gray-900 text-white font-light py-2 px-4 rounded-sm transition-all-300">
+                                查看详情
+                            </button>
+                            <button class="apply-job bg-accent hover:bg-blue-600 text-white font-light py-2 px-4 rounded-sm transition-all-300">
+                                立即申请
+                            </button>
+                        </div>
+                    </div>
+                    <div class="job-details hidden bg-dark p-6 border-t border-gray-800">
+                        <h4 class="font-light text-white mb-4">详细要求：</h4>
+                        <ul class="text-light-gray text-sm space-y-3">
+                            <li>1. 本科以上学历，英语可用于工作语言；</li>
+                            <li>2. 有海外广告投放经验，日投放量百万美金级；</li>
+                            <li>3. 熟悉Facebook、Google等主流广告平台；</li>
+                            <li>4. 具备良好的数据分析能力和优化能力；</li>
+                            <li>5. 有团队管理经验优先考虑；</li>
+                            <li>6. 工作地点：成都。</li>
+                        </ul>
+                        <h4 class="font-light text-white mt-6 mb-4">薪资待遇：</h4>
+                        <p class="text-light-gray text-sm">20K-25K，五险一金</p>
+                    </div>
+                </div>
+
+                <!-- 休闲游戏主策划 -->
+                <div class="job-card bg-medium-gray rounded-sm overflow-hidden border border-gray-800 hover:border-accent transition-all-300 opacity-0" data-scroll-reveal data-delay="400" data-department="operation" data-location="成都" data-title="休闲游戏主策划" data-salary="面议">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="text-xl font-light">休闲游戏主策划</h3>
+                            <span class="bg-accent bg-opacity-10 text-accent px-3 py-1 rounded-sm text-sm font-light">面议</span>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex items-center text-light-gray mb-3">
+                                <i class="fa fa-map-marker mr-2 text-accent"></i>
+                                <span>成都</span>
+                            </div>
+                            <div class="flex items-center text-light-gray">
+                                <i class="fa fa-briefcase mr-2 text-accent"></i>
+                                <span>5年以上</span>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="font-light text-white mb-3">职位要求：</h4>
+                            <ul class="text-light-gray text-sm space-y-2">
+                                <li>• 风格要求：模拟经营，海外休闲</li>
+                                <li>• 5年以上相关工作经验</li>
+                                <li>• 本科以上学历</li>
+                                <li>• 有成功项目经验</li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <button class="view-details bg-dark hover:bg-gray-900 text-white font-light py-2 px-4 rounded-sm transition-all-300">
+                                查看详情
+                            </button>
+                            <button class="apply-job bg-accent hover:bg-blue-600 text-white font-light py-2 px-4 rounded-sm transition-all-300">
+                                立即申请
+                            </button>
+                        </div>
+                    </div>
+                    <div class="job-details hidden bg-dark p-6 border-t border-gray-800">
+                        <h4 class="font-light text-white mb-4">详细要求：</h4>
+                        <ul class="text-light-gray text-sm space-y-3">
+                            <li>1. 本科以上学历，5年以上游戏策划工作经验；</li>
+                            <li>2. 风格要求：模拟经营，海外休闲游戏；</li>
+                            <li>3. 有成功项目经验，能够独立完成游戏设计；</li>
+                            <li>4. 具备良好的逻辑思维能力和创新能力；</li>
+                            <li>5. 有团队管理经验优先考虑；</li>
+                            <li>6. 工作地点：成都。</li>
+                        </ul>
+                        <h4 class="font-light text-white mt-6 mb-4">薪资待遇：</h4>
+                        <p class="text-light-gray text-sm">面议</p>
+                    </div>
+                </div>
+
+                <!-- 玩法策划 -->
+                <div class="job-card bg-medium-gray rounded-sm overflow-hidden border border-gray-800 hover:border-accent transition-all-300 opacity-0" data-scroll-reveal data-delay="500" data-department="operation" data-location="深圳" data-title="玩法策划" data-salary="20K-40K">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="text-xl font-light">玩法策划</h3>
+                            <span class="bg-accent bg-opacity-10 text-accent px-3 py-1 rounded-sm text-sm font-light">20K-40K</span>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex items-center text-light-gray mb-3">
+                                <i class="fa fa-map-marker mr-2 text-accent"></i>
+                                <span>深圳</span>
+                            </div>
+                            <div class="flex items-center text-light-gray">
+                                <i class="fa fa-graduation-cap mr-2 text-accent"></i>
+                                <span>本科以上</span>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="font-light text-white mb-3">职位要求：</h4>
+                            <ul class="text-light-gray text-sm space-y-2">
+                                <li>• 风格要求：竞技类赛事组织，活动策划</li>
+                                <li>• 本科以上学历</li>
+                                <li>• 足球，篮球发烧友</li>
+                                <li>• 英语水平良好</li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <button class="view-details bg-dark hover:bg-gray-900 text-white font-light py-2 px-4 rounded-sm transition-all-300">
+                                查看详情
+                            </button>
+                            <button class="apply-job bg-accent hover:bg-blue-600 text-white font-light py-2 px-4 rounded-sm transition-all-300">
+                                立即申请
+                            </button>
+                        </div>
+                    </div>
+                    <div class="job-details hidden bg-dark p-6 border-t border-gray-800">
+                        <h4 class="font-light text-white mb-4">详细要求：</h4>
+                        <ul class="text-light-gray text-sm space-y-3">
+                            <li>1. 本科以上学历；</li>
+                            <li>2. 风格要求：竞技类赛事组织，活动策划；</li>
+                            <li>3. 足球，篮球发烧友，对体育游戏有深入了解；</li>
+                            <li>4. 英语水平良好，能够阅读和理解英文资料；</li>
+                            <li>5. 具备良好的逻辑思维能力和创新能力；</li>
+                            <li>6. 工作地点：深圳。</li>
+                        </ul>
+                        <h4 class="font-light text-white mt-6 mb-4">薪资待遇：</h4>
+                        <p class="text-light-gray text-sm">20K-40K，五险一金</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark-gray border-t border-gray-800 py-12 relative z-10">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-light mb-6">联系我们</h3>
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-weixin mr-3 text-accent"></i>
+                        <span>13550095580</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fa fa-envelope mr-3 text-accent"></i>
+                        <span>3095998093@qq.com</span>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-light mb-6">职位分类</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#tech" class="hover:text-accent transition-all-300">技术岗位</a></li>
+                        <li><a href="#art" class="hover:text-accent transition-all-300">美术岗位</a></li>
+                        <li><a href="#operation" class="hover:text-accent transition-all-300">运营岗位</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-light mb-6">关注我们</h3>
+                    <div class="flex space-x-6">
+                        <a href="#" class="hover:text-accent transition-all-300">
+                            <i class="fa fa-weibo text-2xl"></i>
+                        </a>
+                        <a href="#" class="hover:text-accent transition-all-300">
+                            <i class="fa fa-wechat text-2xl"></i>
+                        </a>
+                        <a href="#" class="hover:text-accent transition-all-300">
+                            <i class="fa fa-qq text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-light-gray">&copy; 2025 游戏公司招聘. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 申请职位模态框 -->
+    <div id="apply-modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+        <div class="bg-medium-gray rounded-sm shadow-lg w-full max-w-md mx-4 border border-gray-800">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-light text-white">申请职位</h3>
+                    <button id="close-modal" class="text-light-gray hover:text-white focus:outline-none">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                <form id="apply-form">
+                    <input type="hidden" id="job-title" value="">
+                    <div class="mb-6">
+                        <label for="name" class="block text-sm font-light text-light-gray mb-2">姓名</label>
+                        <input type="text" id="name" class="w-full px-4 py-3 bg-dark border border-gray-800 rounded-sm focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent text-white" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="email" class="block text-sm font-light text-light-gray mb-2">邮箱</label>
+                        <input type="email" id="email" class="w-full px-4 py-3 bg-dark border border-gray-800 rounded-sm focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent text-white" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="phone" class="block text-sm font-light text-light-gray mb-2">电话</label>
+                        <input type="tel" id="phone" class="w-full px-4 py-3 bg-dark border border-gray-800 rounded-sm focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent text-white" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="resume" class="block text-sm font-light text-light-gray mb-2">简历上传</label>
+                        <input type="file" id="resume" class="w-full px-4 py-3 bg-dark border border-gray-800 rounded-sm focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent text-white" accept=".pdf,.doc,.docx" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block text-sm font-light text-light-gray mb-2">自我介绍</label>
+                        <textarea id="message" rows="4" class="w-full px-4 py-3 bg-dark border border-gray-800 rounded-sm focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent text-white" required></textarea>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" class="bg-accent hover:bg-blue-600 text-white font-light py-3 px-8 rounded-sm transition-all-300">
+                            提交申请
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 打字效果
+        const typingEffect = (element, words, typingSpeed = 100, pauseTime = 1000) => {
+            let wordIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+        
+            function type() {
+                const currentWord = words[wordIndex];
+            
+                if (isDeleting) {
+                    // 删除字符
+                    element.textContent = currentWord.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    // 添加字符
+                    element.textContent = currentWord.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+            
+                // 处理删除/添加状态转换
+                if (!isDeleting && charIndex === currentWord.length) {
+                    isDeleting = true;
+                    setTimeout(type, pauseTime); // 完成单词后暂停
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    wordIndex = (wordIndex + 1) % words.length; // 循环切换单词
+                    setTimeout(type, 200); // 短暂暂停后开始新单词
+                } else {
+                    // 继续当前操作
+                    setTimeout(type, isDeleting ? typingSpeed/2 : typingSpeed);
+                }
+            }
+        
+            type(); // 启动动画
+        };
+
+        // 鼠标跟随效果
+        const mouseFollowEffect = () => {
+            const container = document.getElementById('mouse-follow-container');
+            let lastX = 0, lastY = 0;
+            const minDistance = 100; // 最小触发距离
+            const colors = ['#3B82F6', '#6366F1', '#F59E0B', '#10B981', '#EF4444'];
+            let lastColors = []; // 存储最近使用的颜色索引
+        
+            document.addEventListener('mousemove', (e) => {
+                const currentX = e.clientX;
+                const currentY = e.clientY;
+            
+                // 计算与上次位置的距离
+                const distance = Math.sqrt(
+                    Math.pow(currentX - lastX, 2) + Math.pow(currentY - lastY, 2)
+                );
+            
+                // 如果移动距离足够大，创建新元素
+                if (distance > minDistance) {
+                    createFollowElement(currentX, currentY);
+                    lastX = currentX;
+                    lastY = currentY;
+                }
+            });
+        
+            function createFollowElement(x, y) {
+                // 选择不重复的颜色
+                let colorIndex;
+                do {
+                    colorIndex = Math.floor(Math.random() * colors.length);
+                } while (lastColors.includes(colorIndex));
+            
+                // 更新最近使用的颜色记录
+                lastColors.push(colorIndex);
+                if (lastColors.length > 2) lastColors.shift(); // 保持最多记录3个
+            
+                const dot = document.createElement('div');
+                dot.className = 'absolute rounded-full opacity-0 transition-all duration-500';
+                dot.style.top = `${y}px`;
+                dot.style.left = `${x}px`;
+                dot.style.width = '10px';
+                dot.style.height = '10px';
+                dot.style.backgroundColor = colors[colorIndex];
+                dot.style.transform = 'translate(-50%, -50%)';
+            
+                container.appendChild(dot);
+            
+                // 强制重排后添加动画类
+                setTimeout(() => {
+                    dot.classList.add('opacity-100', 'scale-200');
+                
+                    // 0.5秒后开始淡出
+                    setTimeout(() => {
+                        dot.classList.remove('opacity-100', 'scale-200');
+                        dot.classList.add('opacity-0', 'scale-0');
+                    
+                        // 动画完成后移除元素
+                        setTimeout(() => {
+                            container.removeChild(dot);
+                        }, 500);
+                    }, 500);
+                }, 10);
+            }
+        };
+
+        // 视差滚动效果
+        const parallaxEffect = () => {
+            const background = document.getElementById('parallax-bg');
+            const maxBlur = 15;
+            const minScale = 0.6;
+        
+            window.addEventListener('scroll', () => {
+                // 计算滚动百分比 (0-1)
+                const scrollY = window.scrollY;
+                const scrollPercent = Math.min(scrollY / window.innerHeight, 1);
+            
+                // 应用模糊和缩放效果
+                const currentBlur = scrollPercent * maxBlur;
+                const currentScale = 1 - (scrollPercent * (1 - minScale));
+            
+                background.style.filter = `blur(${currentBlur}px)`;
+                background.style.transform = `scale(${currentScale})`;
+            });
+        };
+
+        // 滚动渐入效果
+        const setupScrollReveal = () => {
+            const revealElements = document.querySelectorAll('[data-scroll-reveal]');
+        
+            const revealOnScroll = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const element = entry.target;
+                        const delay = element.getAttribute('data-delay') || 0;
+                    
+                        setTimeout(() => {
+                            element.classList.add('animate-fade-in');
+                            
+                            // 对于字符渐入效果的处理
+                            const charElements = element.querySelectorAll('.char-reveal');
+                            charElements.forEach(charEl => {
+                                charEl.classList.add('active');
+                                const text = charEl.textContent;
+                                charEl.textContent = '';
+                            
+                                // 将文本拆分为单个字符并逐个显示
+                                for (let i = 0; i < text.length; i++) {
+                                    const span = document.createElement('span');
+                                    span.textContent = text[i];
+                                    span.style.transitionDelay = `${i * 30}ms`;
+                                    charEl.appendChild(span);
+                                }
+                            });
+                        }, delay);
+                    
+                        // 只触发一次
+                        revealOnScroll.unobserve(element);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            });
+        
+            revealElements.forEach(element => {
+                revealOnScroll.observe(element);
+            });
+        };
+
+        // 移动端菜单
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 查看职位详情
+        document.querySelectorAll('.view-details').forEach(button => {
+            button.addEventListener('click', function() {
+                const jobCard = this.closest('.job-card');
+                const jobDetails = jobCard.querySelector('.job-details');
+                jobDetails.classList.toggle('hidden');
+                
+                // 切换按钮文本
+                if (jobDetails.classList.contains('hidden')) {
+                    this.textContent = '查看详情';
+                } else {
+                    this.textContent = '收起详情';
+                }
+            });
+        });
+
+        // 申请职位
+        const applyModal = document.getElementById('apply-modal');
+        const closeModal = document.getElementById('close-modal');
+        const applyForm = document.getElementById('apply-form');
+        const jobTitleInput = document.getElementById('job-title');
+
+        document.querySelectorAll('.apply-job').forEach(button => {
+            button.addEventListener('click', function() {
+                const jobCard = this.closest('.job-card');
+                const jobTitle = jobCard.querySelector('h3').textContent;
+                jobTitleInput.value = jobTitle;
+                applyModal.classList.remove('hidden');
+            });
+        });
+
+        closeModal.addEventListener('click', function() {
+            applyModal.classList.add('hidden');
+        });
+
+        applyForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 获取表单数据
+            const formData = {
+                jobTitle: jobTitleInput.value,
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                resume: document.getElementById('resume').files[0],
+                message: document.getElementById('message').value
+            };
+            
+            // 模拟表单提交
+            console.log('表单提交:', formData);
+            
+            // 显示成功消息
+            alert('申请已提交成功！我们会尽快与您联系。');
+            
+            // 关闭模态框并重置表单
+            applyModal.classList.add('hidden');
+            applyForm.reset();
+        });
+
+        // 点击模态框外部关闭
+        window.addEventListener('click', function(e) {
+            if (e.target === applyModal) {
+                applyModal.classList.add('hidden');
+            }
+        });
+
+        // 搜索和筛选功能
+        document.getElementById('search-button').addEventListener('click', function() {
+            const keyword = document.getElementById('search-keyword').value.toLowerCase();
+            const location = document.getElementById('search-location').value;
+            const department = document.getElementById('search-department').value;
+            
+            document.querySelectorAll('.job-card').forEach(card => {
+                const cardTitle = card.dataset.title.toLowerCase();
+                const cardLocation = card.dataset.location;
+                const cardDepartment = card.dataset.department;
+                
+                const keywordMatch = keyword === '' || cardTitle.includes(keyword);
+                const locationMatch = location === '' || cardLocation.includes(location);
+                const departmentMatch = department === '' || cardDepartment === department;
+                
+                if (keywordMatch && locationMatch && departmentMatch) {
+                    card.style.display = 'block';
+                    // 添加动画效果
+                    card.classList.add('animate-fade-in');
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 如果是移动端，点击后关闭菜单
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化打字效果
+            typingEffect(
+                document.getElementById('typing-text'),
+                ['优秀的开发者', '创意的设计师', '专业的运营人员', '游戏行业精英'],
+                80, 
+                1000
+            );
+            
+            // 初始化鼠标跟随效果
+            mouseFollowEffect();
+            
+            // 初始化视差滚动效果
+            parallaxEffect();
+            
+            // 初始化滚动渐入效果
+            setupScrollReveal();
+        });
+    </script>
+</body>
+</html>
